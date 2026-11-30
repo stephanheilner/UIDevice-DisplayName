@@ -23,3 +23,24 @@ NSLog("Device Display Name: %@", UIDevice.current.displayName())
 
 NSLog("Device Display Name With Type: %@", UIDevice.current.displayName(includeType: true))
 ```
+
+## Updating the device list without an app update
+
+The package bundles a device list, so devices released after your build show as "Unknown". To pick up new devices, call `refreshDeviceList` at launch. It checks `devices-version.json` at `UIDevice.deviceListBaseURL` and downloads `devices.json` only when that version is newer than the list in use. A new list takes effect at once and is saved to the Caches directory for later launches. Nothing touches the network unless you call it.
+
+```swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    UIDevice.refreshDeviceList()
+    return true
+}
+```
+
+On iOS 13 and later, you can await it instead:
+
+```swift
+try await UIDevice.refreshDeviceList()
+```
+
+If a download fails or a file is invalid, the current list stays in use. To host your own copy, serve `devices.json` and `devices-version.json` from one folder with `Cache-Control: no-cache` or `must-revalidate`, and pass the folder's URL with `refreshDeviceList(from:)`.
+
+To add devices, edit `Sources/UIDevice-DisplayName/Resources/devices.json`, set `version` in `devices-version.json` to today's date, set `sha256` to the output of `shasum -a 256 Sources/UIDevice-DisplayName/Resources/devices.json`, and deploy. The test suite fails if `sha256` doesn't match the list.

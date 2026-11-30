@@ -5,12 +5,13 @@
         "iPod": "iPod Touch",
         "Watch": "Apple Watch",
         "AppleTV": "Apple TV",
-        "HomePod": "HomePod",
+        "AudioAccessory": "HomePod",
         "MacBookAir": "MacBook Air",
         "Mac": "Mac",
         "MacBookPro": "MacBook Pro",
         "iMac": "iMac",
-        "Macmini": "Mac mini"
+        "Macmini": "Mac mini",
+        "RealityDevice": "Apple Vision Pro"
     },
     "devices": {
         "iPhone": [{
@@ -302,6 +303,51 @@
             {
                 "iPhone17,5": {
                     "name": "16e"
+                }
+            },
+            {
+                "iPhone18,1": {
+                    "name": "17 Pro"
+                }
+            },
+            {
+                "iPhone18,2": {
+                    "name": "17 Pro Max"
+                }
+            },
+            {
+                "iPhone18,3": {
+                    "name": "17"
+                }
+            },
+            {
+                "iPhone18,4": {
+                    "name": "Air"
+                }
+            },
+            {
+                "iPhone18,5": {
+                    "name": "17e"
+                }
+            },
+            {
+                "iPhone19,2": {
+                    "name": "18 Pro"
+                }
+            },
+            {
+                "iPhone19,3": {
+                    "name": "18 Pro Max"
+                }
+            },
+            {
+                "iPhone19,4": {
+                    "name": "Duo"
+                }
+            },
+            {
+                "iPhone19,7": {
+                    "name": "18 Pro Max"
                 }
             }
         ],
@@ -815,6 +861,42 @@
                 }
             },
             {
+                "iPad15,3": {
+                    "name": "Air 11 inch (M3)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad15,4": {
+                    "name": "Air 11 inch (M3)",
+                    "type": "Wi-Fi/Cellular"
+                }
+            },
+            {
+                "iPad15,5": {
+                    "name": "Air 13 inch (M3)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad15,6": {
+                    "name": "Air 13 inch (M3)",
+                    "type": "Wi-Fi/Cellular"
+                }
+            },
+            {
+                "iPad15,7": {
+                    "name": "(A16)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad15,8": {
+                    "name": "(A16)",
+                    "type": "Wi-Fi/Cellular"
+                }
+            },
+            {
                 "iPad16,3": {
                     "name": "Pro 11 inch (M4)",
                     "type": "Wi-Fi"
@@ -849,9 +931,69 @@
                     "name": "mini 7th Gen",
                     "type": "Wi-Fi/Cellular"
                 }
+            },
+            {
+                "iPad16,8": {
+                    "name": "Air 11 inch (M4)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad16,9": {
+                    "name": "Air 11 inch (M4)",
+                    "type": "Wi-Fi/Cellular"
+                }
+            },
+            {
+                "iPad16,10": {
+                    "name": "Air 13 inch (M4)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad16,11": {
+                    "name": "Air 13 inch (M4)",
+                    "type": "Wi-Fi/Cellular"
+                }
+            },
+            {
+                "iPad17,1": {
+                    "name": "Pro 11 inch (M5)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad17,2": {
+                    "name": "Pro 11 inch (M5)",
+                    "type": "Wi-Fi/Cellular"
+                }
+            },
+            {
+                "iPad17,3": {
+                    "name": "Pro 13 inch (M5)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad17,4": {
+                    "name": "Pro 13 inch (M5)",
+                    "type": "Wi-Fi/Cellular"
+                }
+            },
+            {
+                "iPad19,1": {
+                    "name": "mini (A20 Pro)",
+                    "type": "Wi-Fi"
+                }
+            },
+            {
+                "iPad19,2": {
+                    "name": "mini (A20 Pro)",
+                    "type": "Wi-Fi/Cellular"
+                }
             }
         ],
-        "iPod Touch": [{
+        "iPod": [{
                 "iPod1,1": {
                     "name": "1st Gen"
                 }
@@ -887,7 +1029,7 @@
                 }
             }
         ],
-        "Apple Watch": [{
+        "Watch": [{
                 "Watch1,1": {
                     "name": "Series 0, 38mm"
                 }
@@ -1168,9 +1310,93 @@
                     "name": "Series 10, 46 mm",
                     "type": "Cellular"
                 }
+            },
+            {
+                "Watch7,12": {
+                    "name": "Ultra 3, 49 mm",
+                    "type": "Cellular"
+                }
+            },
+            {
+                "Watch7,13": {
+                    "name": "SE 3, 40 mm",
+                    "type": "GPS"
+                }
+            },
+            {
+                "Watch7,14": {
+                    "name": "SE 3, 44 mm",
+                    "type": "GPS"
+                }
+            },
+            {
+                "Watch7,15": {
+                    "name": "SE 3, 40 mm",
+                    "type": "Cellular"
+                }
+            },
+            {
+                "Watch7,16": {
+                    "name": "SE 3, 44 mm",
+                    "type": "Cellular"
+                }
+            },
+            {
+                "Watch7,17": {
+                    "name": "Series 11, 42 mm",
+                    "type": "GPS"
+                }
+            },
+            {
+                "Watch7,18": {
+                    "name": "Series 11, 46 mm",
+                    "type": "GPS"
+                }
+            },
+            {
+                "Watch7,19": {
+                    "name": "Series 11, 42 mm",
+                    "type": "Cellular"
+                }
+            },
+            {
+                "Watch7,20": {
+                    "name": "Series 11, 46 mm",
+                    "type": "Cellular"
+                }
+            },
+            {
+                "Watch8,1": {
+                    "name": "Ultra 4, 49 mm",
+                    "type": "Cellular"
+                }
+            },
+            {
+                "Watch8,2": {
+                    "name": "Series 12, 42 mm",
+                    "type": "GPS"
+                }
+            },
+            {
+                "Watch8,3": {
+                    "name": "Series 12, 46 mm",
+                    "type": "GPS"
+                }
+            },
+            {
+                "Watch8,4": {
+                    "name": "Series 12, 42 mm",
+                    "type": "Cellular"
+                }
+            },
+            {
+                "Watch8,5": {
+                    "name": "Series 12, 46 mm",
+                    "type": "Cellular"
+                }
             }
         ],
-        "Apple TV": [{
+        "AppleTV": [{
                 "AppleTV1,1": {
                     "name": "Original/1st Gen"
                 }
@@ -1209,35 +1435,40 @@
                 "AppleTV14,1": {
                     "name": "4K (3rd Gen, 2022)"
                 }
+            },
+            {
+                "AppleTV18,1": {
+                    "name": "4K (4th Gen, 2026)"
+                }
             }
         ],
-        "HomePod": [{
+        "AudioAccessory": [{
                 "AudioAccessory1,1": {
-                    "name": "HomePod"
+                    "name": "1st Gen"
                 }
             },
             {
                 "AudioAccessory1,2": {
-                    "name": "HomePod"
+                    "name": "1st Gen"
                 }
             },
             {
                 "AudioAccessory5,1": {
-                    "name": "HomePod Mini"
+                    "name": "mini"
                 }
             },
             {
                 "AudioAccessory6,1": {
-                    "name": "HomePod 2nd Gen"
+                    "name": "2nd Gen"
+                }
+            },
+            {
+                "AudioAccessory11,1": {
+                    "name": "mini 2nd Gen"
                 }
             }
         ],
         "MacBookAir": [{
-                "MacBookAir10,1": {
-                    "name": "(13 inch) M1"
-                }
-            },
-            {
                 "MacBookAir10,1": {
                     "name": "(13 inch) M1"
                 }
@@ -1256,6 +1487,11 @@
             {
                 "Mac14,2": {
                     "name": "Book Air (13 inch) M2"
+                }
+            },
+            {
+                "Mac14,3": {
+                    "name": "mini M2"
                 }
             },
             {
@@ -1295,7 +1531,7 @@
             },
             {
                 "Mac14,13": {
-                    "name": "mini M2/Studio M2 Max"
+                    "name": "Studio M2 Max"
                 }
             },
             {
@@ -1364,6 +1600,11 @@
                 }
             },
             {
+                "Mac15,14": {
+                    "name": "Studio M3 Ultra"
+                }
+            },
+            {
                 "Mac16,1": {
                     "name": "Book Pro (14 inch) M4"
                 }
@@ -1399,6 +1640,11 @@
                 }
             },
             {
+                "Mac16,9": {
+                    "name": "Studio M4 Max"
+                }
+            },
+            {
                 "Mac16,10": {
                     "name": "mini M4"
                 }
@@ -1416,6 +1662,96 @@
             {
                 "Mac16,13": {
                     "name": "Book Air (15 inch) M4"
+                }
+            },
+            {
+                "Mac17,2": {
+                    "name": "Book Pro (14 inch) M5"
+                }
+            },
+            {
+                "Mac17,3": {
+                    "name": "Book Air (13 inch) M5"
+                }
+            },
+            {
+                "Mac17,4": {
+                    "name": "Book Air (15 inch) M5"
+                }
+            },
+            {
+                "Mac17,5": {
+                    "name": "Book Neo"
+                }
+            },
+            {
+                "Mac17,6": {
+                    "name": "Book Pro (16 inch) M5 Max"
+                }
+            },
+            {
+                "Mac17,7": {
+                    "name": "Book Pro (14 inch) M5 Max"
+                }
+            },
+            {
+                "Mac17,8": {
+                    "name": "Book Pro (16 inch) M5 Pro"
+                }
+            },
+            {
+                "Mac17,9": {
+                    "name": "Book Pro (14 inch) M5 Pro"
+                }
+            },
+            {
+                "Mac17,10": {
+                    "name": "Book Pro (16 inch PROLED XDR) M5 Max"
+                }
+            },
+            {
+                "Mac17,11": {
+                    "name": "Book Pro (14 inch PROLED XDR) M5 Max"
+                }
+            },
+            {
+                "Mac17,12": {
+                    "name": "Book Pro (16 inch PROLED XDR) M5 Pro"
+                }
+            },
+            {
+                "Mac17,13": {
+                    "name": "Book Pro (14 inch PROLED XDR) M5 Pro"
+                }
+            },
+            {
+                "Mac17,14": {
+                    "name": "Studio M5 Max"
+                }
+            },
+            {
+                "Mac17,15": {
+                    "name": "Studio M5 Ultra"
+                }
+            },
+            {
+                "Mac17,16": {
+                    "name": "mini M5 Pro"
+                }
+            },
+            {
+                "Mac18,1": {
+                    "name": "Book Pro (14 inch) M6"
+                }
+            },
+            {
+                "Mac18,2": {
+                    "name": "iMac (24 inch) M6"
+                }
+            },
+            {
+                "Mac18,5": {
+                    "name": "mini M6"
                 }
             }
         ],
@@ -1460,6 +1796,18 @@
             {
                 "Macmini9,1": {
                     "name": "M1"
+                }
+            }
+        ],
+        "RealityDevice": [
+            {
+                "RealityDevice14,1": {
+                    "name": "(M2)"
+                }
+            },
+            {
+                "RealityDevice17,1": {
+                    "name": "(M5)"
                 }
             }
         ]

@@ -26,33 +26,33 @@
     import UIKit
 
     public extension UIDevice {
-        private static let devicesFileURL: URL? = Bundle.uiDeviceDisplayName.url(forResource: "devices", withExtension: "json")
+        /// The default location that `refreshDeviceList` checks for `devices-version.json` and `devices.json`.
+        nonisolated static let deviceListBaseURL = URL(string: "https://uidevice-displayname.vercel.app/")!
 
-        private static var deviceTypes: [String: String] = {
-            guard let devicesFileURL
-            else { return [:] }
+        /// Downloads the latest device list when its version is newer than the one in use, so `displayName` knows devices released after this build.
+        ///
+        /// A new list takes effect at once and is saved to the Caches directory for later launches.
+        /// On failure the current list stays in use. `completion` can run on any queue.
+        nonisolated static func refreshDeviceList(from baseURL: URL = UIDevice.deviceListBaseURL, completion: ((Error?) -> Void)? = nil) {
+            DeviceListStore.shared.refresh(from: baseURL, completion: completion)
+        }
 
-            do {
-                let jsonData = try Data(contentsOf: devicesFileURL)
-                return try (JSONSerialization.jsonObject(with: jsonData, options: []) as? [String: Any])?["deviceTypes"] as? [String: String] ?? [:]
-            } catch {
-                print("Unable to load devices", error)
-                return [:]
+        /// Downloads the latest device list when its version is newer than the one in use, so `displayName` knows devices released after this build.
+        ///
+        /// A new list takes effect at once and is saved to the Caches directory for later launches.
+        /// On failure the current list stays in use. Cancelling the task doesn't cancel the download.
+        @available(iOS 13, tvOS 13, *)
+        nonisolated static func refreshDeviceList(from baseURL: URL = UIDevice.deviceListBaseURL) async throws {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+                DeviceListStore.shared.refresh(from: baseURL) { error in
+                    if let error {
+                        continuation.resume(throwing: error)
+                    } else {
+                        continuation.resume()
+                    }
+                }
             }
-        }()
-
-        private static var devices: [String: Any] = {
-            guard let devicesFileURL
-            else { return [:] }
-
-            do {
-                let jsonData = try Data(contentsOf: devicesFileURL)
-                return try (JSONSerialization.jsonObject(with: jsonData, options: []) as? [String: Any])?["devices"] as? [String: Any] ?? [:]
-            } catch {
-                print("Unable to load devices", error)
-                return [:]
-            }
-        }()
+        }
 
         private var simulatorName: String {
             switch userInterfaceIdiom {
@@ -82,49 +82,8 @@
             case let i386Simulator where i386Simulator.contains("386"):
                 return simulatorName
             case let device:
-                // This filtering is necessary because there are multiple device types that start with "Mac", including one that is called "Mac"
-                let filteredDeviceTypes = UIDevice.deviceTypes.filter { device.hasPrefix($0.key) }
-                if let longestKey = filteredDeviceTypes.keys.max(by: { $1.count > $0.count }),
-                   let value = filteredDeviceTypes[longestKey],
-                   let range = device.range(of: longestKey) {
-                    return displayName(for: value, prefix: longestKey, model: String(device[range.upperBound...]), includeType: includeType)
-                }
-                return device
+                return DeviceListStore.shared.current.displayName(for: device, includeType: includeType)
             }
-        }
-
-        private func displayName(for deviceName: String, prefix: String, model: String, includeType: Bool) -> String {
-            let unknownDevice = "Unknown \(deviceName)"
-
-            guard let devices = UIDevice.devices[prefix] as? [[String: Any]]
-            else { return unknownDevice }
-
-            var name: String?
-            var type: String?
-
-            for device in devices {
-                guard let deviceIdentifier = device.keys.first,
-                      deviceIdentifier == "\(prefix)\(model)"
-                else { continue }
-
-                for (key, value) in device.values.first as? [String: String] ?? [:] {
-                    switch key {
-                    case "name":
-                        name = value
-                    case "type":
-                        type = value
-                    default: ()
-                    }
-                }
-            }
-
-            if let name {
-                if includeType, let type {
-                    return "\(deviceName) \(name) (\(type))"
-                }
-                return "\(deviceName) \(name)"
-            }
-            return unknownDevice
         }
 
         private func deviceIdentifier() -> String {
