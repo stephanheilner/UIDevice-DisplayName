@@ -26,25 +26,25 @@
     import UIKit
 
     public extension UIDevice {
-        /// The default location of the device list that `refreshDeviceList` downloads.
-        nonisolated static let deviceListURL = URL(string: "https://uidevice-displayname.vercel.app/devices.json")!
+        /// The default location that `refreshDeviceList` checks for `devices-version.json` and `devices.json`.
+        nonisolated static let deviceListBaseURL = URL(string: "https://uidevice-displayname.vercel.app/")!
 
-        /// Downloads the latest device list so `displayName` knows devices released after this build.
+        /// Downloads the latest device list when its version is newer than the one in use, so `displayName` knows devices released after this build.
         ///
-        /// The list takes effect at once and is saved to the Caches directory for later launches.
+        /// A new list takes effect at once and is saved to the Caches directory for later launches.
         /// On failure the current list stays in use. `completion` can run on any queue.
-        nonisolated static func refreshDeviceList(from url: URL = UIDevice.deviceListURL, completion: ((Error?) -> Void)? = nil) {
-            DeviceListStore.shared.refresh(from: url, completion: completion)
+        nonisolated static func refreshDeviceList(from baseURL: URL = UIDevice.deviceListBaseURL, completion: ((Error?) -> Void)? = nil) {
+            DeviceListStore.shared.refresh(from: baseURL, completion: completion)
         }
 
-        /// Downloads the latest device list so `displayName` knows devices released after this build.
+        /// Downloads the latest device list when its version is newer than the one in use, so `displayName` knows devices released after this build.
         ///
-        /// The list takes effect at once and is saved to the Caches directory for later launches.
+        /// A new list takes effect at once and is saved to the Caches directory for later launches.
         /// On failure the current list stays in use. Cancelling the task doesn't cancel the download.
         @available(iOS 13, tvOS 13, *)
-        nonisolated static func refreshDeviceList(from url: URL = UIDevice.deviceListURL) async throws {
+        nonisolated static func refreshDeviceList(from baseURL: URL = UIDevice.deviceListBaseURL) async throws {
             try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-                DeviceListStore.shared.refresh(from: url) { error in
+                DeviceListStore.shared.refresh(from: baseURL) { error in
                     if let error {
                         continuation.resume(throwing: error)
                     } else {

@@ -2,14 +2,20 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "mkdir -p public && cp Sources/UIDevice-DisplayName/Resources/devices.json public/devices.json",
+  "buildCommand": "mkdir -p public && cp Sources/UIDevice-DisplayName/Resources/devices.json Sources/UIDevice-DisplayName/Resources/devices-version.json public/",
   "outputDirectory": "public",
   "headers": [
     {
-      "source": "/devices.json",
+      "source": "/(devices|devices-version).json",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     }
   ]
